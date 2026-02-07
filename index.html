@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      background-color: #ffdede;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #container {
+      text-align: center;
+    }
+
+    h1 {
+      color: #d6336c;
+    }
+
+    img {
+      width: 180px;
+      margin: 20px auto;
+      display: block;
+    }
+
+    #happy {
+      display: none;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #noBtn {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+   
+
+    #message {
+      font-size: 28px;
+      color: #d6336c;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="container">
+    <h1 id="question">Will you be my Valentine? 💕</h1>
+
+    <!-- Teddy GIFs -->
+    <img src="teddy_sad.gif" id="sad">
+    <img src="teddy_happy.gif" id="happy">
+
+    <div id="buttons">
+      <button id="yesBtn" onclick="yesClick()">Yes</button>
+      <button id="noBtn" onclick="noClick()">No</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const noMessages = [
+      "Are you sure?",
+      "Really sure??",
+      "Pookie please 🥺",
+      "Think again!",
+      "I’ll be very sad 😢",
+      "Last chance 💔"
+    ];
+
+    let messageIndex = 0;
+    let yesScale = 1;
+
+     function noClick() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // Change NO text
+    noBtn.innerText = noMessages[messageIndex];
+    messageIndex = (messageIndex + 1) % noMessages.length;
+
+    // Grow YES
+    yesScale += 0.25;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    // Push NO downward
+    noOffset += 20;
+    noBtn.style.transform = `translateY(${noOffset}px)`;
+  }
+
+    function yesClick() {
+      document.getElementById("question").style.display = "none";
+      document.getElementById("buttons").style.display = "none";
+
+      document.getElementById("sad").style.display = "none";
+      document.getElementById("happy").style.display = "block";
+
+      document.getElementById("message").innerText =
+        "YAYYY!! 💖 I knew you’d say YES 😍";
+    }
+  </script>
+
+</body>
+</html>
